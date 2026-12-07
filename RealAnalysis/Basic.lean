@@ -28,10 +28,10 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 #check (LT.lt.trans_le : ∀ {a b c : ℝ}, a < b → b ≤ c → a < c)
 #check (LT.lt.trans    : ∀ {a b c : ℝ}, a < b → b < c → a < c)
 
-#check (Nat.cast_add        : ∀ (m n : ℕ), (↑(m + n) : ℝ) = (↑m : ℝ) + (↑n : ℝ))
-#check (fun _ => abs_of_pos : ∀ (z : ℝ),   0 < z → |z| = z)
-#check (Eq.symm             : ∀ {a b : ℝ}, a = b → b = a)
-#check (@Eq.mp _ _ _ : ℝ → ℝ)
+#check (Nat.cast_add        : ∀ (m n : ℕ)  , (↑(m + n) : ℝ) = (↑m : ℝ) + (↑n : ℝ))
+#check (fun _ => abs_of_pos : ∀ (z : ℝ)    , 0 < z → |z| = z)
+#check (Eq.symm             : ∀ {a b : ℝ}  , a = b → b = a)
+#check (@Eq.mp ℝ ℝ          : ∀ (_ : _ = _), ℝ → ℝ)
 #check congrArg
 
 #check one_div_pos
