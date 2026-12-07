@@ -20,13 +20,11 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 #check (· = · : ℝ → ℝ → Prop)
 #check (· - · : ℝ → ℝ → ℝ)
 #check (· + · : ℝ → ℝ → ℝ)
-#check (· + · : ℕ → ℕ → ℕ)
 #check (· / · : ℝ → ℝ → ℝ)
 
 #check (Nat.le_ceil    : ∀ (a : ℝ) , a ≤ ↑⌈a⌉₊)
 #check (lt_add_one     : ∀ (a : ℝ) , a < a + 1)
 #check (LE.le.trans_lt : ∀ {a b c : ℝ}, a ≤ b → b < c → a < c)
-#check (LT.lt.trans_le : ∀ {a b c : ℝ}, a < b → b ≤ c → a < c)
 #check (LT.lt.trans_le : ∀ {a b c : ℝ}, a < b → b ≤ c → a < c)
 #check (LT.lt.trans    : ∀ {a b c : ℝ}, a < b → b < c → a < c)
 
