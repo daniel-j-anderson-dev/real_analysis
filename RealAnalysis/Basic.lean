@@ -102,12 +102,12 @@ theorem OneOverNLimZero
         --
         goalCast2 (
           --
-          let lemma0 :     (↑N : ℝ) ≤ (↑n : ℝ)                    := Iff.mpr Nat.cast_le n_le_N
+          let lemma0 :     (↑N : ℝ) ≤ (↑n : ℝ)                    := Iff.mpr        Nat.cast_le    n_le_N
           let lemma1 :        1 / ε < (↑n : ℝ)                    := LT.lt.trans_le one_div_ε_lt_N lemma0
-          let lemma2 :            0 < 1 / ε                       := Iff.mpr one_div_pos ε_gt_0
-          let lemma3 :            0 < (↑n : ℝ)                    := LT.lt.trans lemma2 lemma1
-          let lemma4 :        1 / ε < (↑n : ℝ) ↔ 1 / (↑n : ℝ) < ε := one_div_lt ε_gt_0 lemma3
-          let lemma5 : 1 / (↑n : ℝ) < ε                           := Iff.mp lemma4 lemma1
+          let lemma2 :            0 < 1 / ε                       := Iff.mpr        one_div_pos    ε_gt_0
+          let lemma3 :            0 < (↑n : ℝ)                    := LT.lt.trans    lemma2         lemma1
+          let lemma4 :        1 / ε < (↑n : ℝ) ↔ 1 / (↑n : ℝ) < ε := one_div_lt     ε_gt_0         lemma3
+          let lemma5 : 1 / (↑n : ℝ) < ε                           := Iff.mp         lemma4         lemma1
           --
           let goalCast3_0 :  0 < 1 / (↑n : ℝ) := Iff.mpr one_div_pos lemma3
           let goalCast3_1 :  |1 / (↑n : ℝ)|      =   1 / (↑n : ℝ)       := abs_of_pos goalCast3_0
@@ -123,7 +123,7 @@ theorem OneOverNLimZero
 
 theorem OneOverNLimZero'
   (a : ℕ → ℝ)
-  (a_def : ∀ n, a n = 1 / n)
+  (a_n_eq_one_div_n : ∀ n, a n = 1 / n)
   : SequenceLimit a 0 :=
   by
   --
@@ -139,7 +139,7 @@ theorem OneOverNLimZero'
   have zero_lt_n         :        0 < (↑n : ℝ)     := by linarith [zero_le_one_div_ε, one_div_ε_lt_n]
   have one_lt_n_mul_ε    :        1 < (↑n : ℝ) * ε := by field_simp at one_div_ε_lt_n; linarith [one_div_ε_lt_n]
   --
-  rewrite [a_def]
+  rewrite [a_n_eq_one_div_n]
   norm_num
   field_simp
   --
